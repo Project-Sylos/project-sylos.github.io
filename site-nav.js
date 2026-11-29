@@ -11,7 +11,7 @@
     }
 
     function injectChrome() {
-        if (document.getElementById("site-drawer")) {
+        if (document.getElementById("site-header")) {
             return;
         }
 
@@ -27,13 +27,7 @@
         var nextIcon = theme === "quartz" ? "☾" : "☀";
         var pressed = theme === "quartz" ? "true" : "false";
 
-        var root = document.createElement("div");
-        root.innerHTML =
-            '<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-drawer" aria-label="Open navigation">' +
-            '  <span class="nav-toggle-bar" aria-hidden="true"></span>' +
-            '  <span class="nav-toggle-bar" aria-hidden="true"></span>' +
-            '  <span class="nav-toggle-bar" aria-hidden="true"></span>' +
-            "</button>" +
+        var themeBtn =
             '<button type="button" class="theme-toggle" data-theme-toggle aria-label="' +
             nextFull +
             '" title="' +
@@ -47,7 +41,44 @@
             '  <span class="theme-toggle-label" data-theme-toggle-label>' +
             nextLabel +
             "</span>" +
-            "</button>" +
+            "</button>";
+
+        var root = document.createElement("div");
+        root.innerHTML =
+            '<header id="site-header" class="site-header">' +
+            '  <div class="site-header-inner">' +
+            '    <a href="' +
+            homeHref +
+            '" class="site-header-logo" aria-label="Home">' +
+            '      <img src="' +
+            logoSrc +
+            '" alt="Sylos" data-sylos-logo>' +
+            "    </a>" +
+            '    <nav class="site-header-nav" aria-label="Site">' +
+            '      <a href="' +
+            homeHref +
+            '#features" class="site-header-link">Why Sylos</a>' +
+            '      <a href="' +
+            homeHref +
+            '#connectors" class="site-header-link">File systems</a>' +
+            '      <a href="' +
+            homeHref +
+            '#faq" class="site-header-link">FAQ</a>' +
+            '      <a href="' +
+            blogHref +
+            '" class="site-header-link">Blog</a>' +
+            '      <a href="" data-link="github" target="_blank" rel="noopener noreferrer" class="site-header-link">Source</a>' +
+            "    </nav>" +
+            '    <div class="site-header-actions">' +
+            themeBtn +
+            '      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-drawer" aria-label="Open navigation">' +
+            '        <span class="nav-toggle-bar" aria-hidden="true"></span>' +
+            '        <span class="nav-toggle-bar" aria-hidden="true"></span>' +
+            '        <span class="nav-toggle-bar" aria-hidden="true"></span>' +
+            "      </button>" +
+            "    </div>" +
+            "  </div>" +
+            "</header>" +
             '<div class="nav-overlay" id="nav-overlay" hidden></div>' +
             '<aside id="site-drawer" class="site-drawer" aria-hidden="true">' +
             '  <div class="site-drawer-panel">' +
@@ -62,33 +93,26 @@
             '      <button type="button" class="site-drawer-close" id="nav-close" aria-label="Close navigation">&times;</button>' +
             "    </div>" +
             '    <nav class="site-drawer-nav" aria-label="Site">' +
-            '      <a href="" data-link="github" target="_blank" rel="noopener noreferrer" class="site-drawer-link">Source code</a>' +
+            '      <a href="' +
+            homeHref +
+            '#features" class="site-drawer-link">Why Sylos</a>' +
+            '      <a href="' +
+            homeHref +
+            '#connectors" class="site-drawer-link">File systems</a>' +
+            '      <a href="' +
+            homeHref +
+            '#faq" class="site-drawer-link">FAQ</a>' +
+            '      <a href="' +
+            blogHref +
+            '" class="site-drawer-link">Blog</a>' +
+            '      <a href="" data-link="github" target="_blank" rel="noopener noreferrer" class="site-drawer-link">Source</a>' +
             '      <a href="' +
             homeHref +
             '#community" class="site-drawer-link">Community</a>' +
             '      <a href="' +
-            blogHref +
-            '" class="site-drawer-link">Blog</a>' +
-            '      <a href="' +
             privacyHref +
             '" class="site-drawer-link">Privacy</a>' +
             "    </nav>" +
-            '    <div class="site-drawer-footer">' +
-            '      <button type="button" class="site-drawer-theme" data-theme-toggle aria-label="' +
-            nextFull +
-            '" title="' +
-            nextFull +
-            '" aria-pressed="' +
-            pressed +
-            '">' +
-            '        <span data-theme-toggle-icon aria-hidden="true">' +
-            nextIcon +
-            "</span>" +
-            "        <span data-theme-toggle-label>" +
-            nextLabel +
-            " mode</span>" +
-            "      </button>" +
-            "    </div>" +
             "  </div>" +
             "</aside>";
 

@@ -28,85 +28,142 @@
     <div class="sylos-bg-container" aria-hidden="true"></div>
 
     <main>
-        <!-- Hero + product preview (carousel visible on first paint) -->
-        <section class="hero" id="preview">
+        <section class="hero" id="features">
             <div class="container">
-                <img src="assets/logos/sylos-wordmark-obsidian.png" alt="Sylos" class="hero-logo" data-sylos-logo>
+                <img
+                    src="assets/logos/sylos-wordmark-obsidian.png"
+                    alt="Sylos"
+                    class="hero-logo"
+                    data-sylos-logo
+                >
                 <p class="tagline">
                     Move your files from cloud to cloud, drive to drive, or anywhere in between.
                 </p>
-                <div class="demo-carousel" data-demo-carousel tabindex="0" role="region" aria-label="Sylos interface screenshots">
-                    <div class="demo-carousel-shell">
-                        <div class="demo-carousel-viewport">
-                            <div class="demo-carousel-track" data-demo-track>
-                                <figure class="demo-slide" data-demo-slide>
-                                    <div class="demo-slide-frame">
-                                        <img src="assets/demo_assets/1_select_your_migration_dark.png" data-theme-screenshot="assets/demo_assets/1_select_your_migration.png" alt="Selecting a migration" decoding="async">
-                                    </div>
-                                    <figcaption class="demo-slide-caption">Start a new migration or resume where you left off.</figcaption>
-                                </figure>
-                                <figure class="demo-slide" data-demo-slide>
-                                    <div class="demo-slide-frame">
-                                        <img src="assets/demo_assets/2_resume_a_migration_dark.png" data-theme-screenshot="assets/demo_assets/2_resume_a_migration.png" alt="Resuming a migration" loading="lazy" decoding="async">
-                                    </div>
-                                    <figcaption class="demo-slide-caption">Manage your session history and pick up where you left off previously.</figcaption>
-                                </figure>
-                                <figure class="demo-slide" data-demo-slide>
-                                    <div class="demo-slide-frame">
-                                        <img src="assets/demo_assets/3_discovery_progress_page_dark.png" data-theme-screenshot="assets/demo_assets/3_discovery_progress_page.png" alt="Discovery progress" loading="lazy" decoding="async">
-                                    </div>
-                                    <figcaption class="demo-slide-caption">Stay in the loop with real-time progress and status updates during the discovery and copy phases.</figcaption>
-                                </figure>
-                                <figure class="demo-slide" data-demo-slide>
-                                    <div class="demo-slide-frame">
-                                        <img src="assets/demo_assets/4_traversal_review_tree_view_dark.png" data-theme-screenshot="assets/demo_assets/4_traversal_review_tree_view.png" alt="Traversal review tree view" loading="lazy" decoding="async">
-                                    </div>
-                                    <figcaption class="demo-slide-caption">Review the file tree and see the differences between the source and destination. Make adjustments to mark failed items to be retried or mark pending items to be excluded from the copy process.</figcaption>
-                                </figure>
-                                <figure class="demo-slide" data-demo-slide>
-                                    <div class="demo-slide-frame">
-                                        <img src="assets/demo_assets/5_traversal_review_list_view_dark.png" data-theme-screenshot="assets/demo_assets/5_traversal_review_list_view.png" alt="Traversal review list view" loading="lazy" decoding="async">
-                                    </div>
-                                    <figcaption class="demo-slide-caption">Search through for specific items, make adjustments to individual items or entire subtrees.</figcaption>
-                                </figure>
-                                <figure class="demo-slide" data-demo-slide>
-                                    <div class="demo-slide-frame">
-                                        <img src="assets/demo_assets/6_search_filters_advanced_dark.png" data-theme-screenshot="assets/demo_assets/6_search_filters_advanced.png" alt="Advanced filter rules builder" loading="lazy" decoding="async">
-                                    </div>
-                                    <figcaption class="demo-slide-caption">Search big folders with filters you control. Add or remove match rules (including regex), combine them with and/or logic, save or import/export rule sets for later migrations, and learn from built-in examples when you want a head start.</figcaption>
-                                </figure>
-                            </div>
-                        </div>
-                        <div class="demo-carousel-toolbar">
-                            <button type="button" class="demo-carousel-btn demo-carousel-btn--icon" data-demo-prev aria-label="Previous screenshot">
-                                <svg class="demo-carousel-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-                            </button>
-                            <div class="demo-carousel-dots" data-demo-dots></div>
-                            <button type="button" class="demo-carousel-btn demo-carousel-btn--icon" data-demo-next aria-label="Next screenshot">
-                                <svg class="demo-carousel-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                    <p class="demo-carousel-hint" id="demo-carousel-status" role="status" aria-live="polite"></p>
+
+                <div class="hero-feature">
+                    <h2>Preview before anything moves</h2>
+                    <p>See what will copy, skip, or change. Review the tree, tweak the plan, then start when you feel ready.</p>
+                    <figure class="hero-feature-shot">
+                        <img
+                            src="assets/demo_assets/4_traversal_review_tree_view_dark.png"
+                            data-theme-screenshot="assets/demo_assets/4_traversal_review_tree_view.png"
+                            alt="Review the copy plan in tree view"
+                            decoding="async"
+                        >
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <!-- Supported filesystems / cloud connectors (brand logos from Sylos-UI via jsDelivr) -->
+        <section class="feature-chapter">
+            <div class="container">
+                <article class="feature-row feature-row--reverse">
+                    <div class="feature-row-copy">
+                        <h3>Search and filter the plan</h3>
+                        <p>Search big folders with filters you control. Add match rules, combine them with and/or logic, and save rule sets for later migrations.</p>
+                    </div>
+                    <figure class="feature-row-shot">
+                        <img
+                            src="assets/demo_assets/6_search_filters_advanced_dark.png"
+                            data-theme-screenshot="assets/demo_assets/6_search_filters_advanced.png"
+                            alt="Advanced filter rules builder"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </figure>
+                </article>
+            </div>
+        </section>
+
+        <section class="feature-chapter">
+            <div class="container">
+                <article class="feature-row">
+                    <div class="feature-row-copy">
+                        <h3>Watch progress while it runs</h3>
+                        <p>Live rates, counts, and status for discovery, copy, and delete. Open a job mid-flight and see where it stands.</p>
+                    </div>
+                    <figure class="feature-row-shot">
+                        <img
+                            src="assets/demo_assets/3_discovery_progress_page_dark.png"
+                            data-theme-screenshot="assets/demo_assets/3_discovery_progress_page.png"
+                            alt="Live progress for an active migration"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </figure>
+                </article>
+            </div>
+        </section>
+
+        <section class="feature-chapter">
+            <div class="container">
+                <article class="feature-row feature-row--reverse">
+                    <div class="feature-row-copy">
+                        <h3>Pick up where you left off</h3>
+                        <p>Progress is saved on your computer. Pause, close the app, or hit a hiccup, then come back without starting over.</p>
+                    </div>
+                    <figure class="feature-row-shot">
+                        <img
+                            src="assets/demo_assets/2_resume_a_migration_dark.png"
+                            data-theme-screenshot="assets/demo_assets/2_resume_a_migration.png"
+                            alt="Resume a saved migration"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </figure>
+                </article>
+            </div>
+        </section>
+
+        <section class="feature-more-section" aria-labelledby="notable-heading">
+            <div class="container">
+                <h2 id="notable-heading">A few more things worth knowing</h2>
+                <div class="feature-more-grid">
+                    <article class="feature-more-item">
+                        <img class="feature-more-art" src="assets/illustrations/undraw_athletes-training_koqa.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        <h3>Paces itself</h3>
+                        <p>Goes as fast as it safely can, without slamming into cloud limits or overloading your computer.</p>
+                    </article>
+                    <article class="feature-more-item">
+                        <img class="feature-more-art" src="assets/illustrations/undraw_action-required_pplo.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        <h3>Catches awkward names</h3>
+                        <p>Spots names that would break on another drive or cloud, suggests better ones, and lets you fix them in bulk.</p>
+                    </article>
+                    <article class="feature-more-item">
+                        <img class="feature-more-art" src="assets/illustrations/undraw_multitasking_i2bv.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        <h3>Several at once</h3>
+                        <p>Run more than one migration at a time and switch between them as they work.</p>
+                    </article>
+                    <article class="feature-more-item">
+                        <img class="feature-more-art" src="assets/illustrations/undraw_protection-enabled_pve7.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        <h3>Stays on your machines</h3>
+                        <p>Your files never pass through our servers. Free, open source, no subscription.</p>
+                    </article>
+                    <article class="feature-more-item">
+                        <img class="feature-more-art" src="assets/illustrations/undraw_feeling-proud_tdos.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        <h3>Keeps a clear record</h3>
+                        <p>Each move is a saved job you can look back on, not a one-and-done copy that forgets what it did.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section id="connectors" class="connectors-section" aria-labelledby="connectors-heading">
             <div class="container">
-                <h2 id="connectors-heading" data-scroll-reveal>Supported file systems</h2>
-                <ul class="connectors-grid" data-scroll-reveal-scope>
-                    <li class="connector-item">
+                <h2 id="connectors-heading">Supported file systems</h2>
+                <ul class="connectors-row">
+                    <li class="connector-chip connector-chip--detail">
                         <span class="connector-icon" aria-hidden="true">
                             <svg class="connector-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
                             </svg>
                         </span>
-                        <span class="connector-name">Local filesystem</span>
-                        <span class="connector-note">Physical drives, network drives, FUSE / WinFsp all supported</span>
+                        <span class="connector-text">
+                            <span class="connector-name">Local folders &amp; drives</span>
+                            <span class="connector-detail">Disks, USB, and paths on this machine</span>
+                        </span>
                     </li>
-                    <li class="connector-item">
+                    <li class="connector-chip connector-chip--detail">
                         <span class="connector-icon" aria-hidden="true">
                             <svg class="connector-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="20" height="8" x="2" y="2" rx="2" ry="2"/>
@@ -115,157 +172,62 @@
                                 <line x1="6" x2="6.01" y1="18" y2="18"/>
                             </svg>
                         </span>
-                        <span class="connector-name">SFTP</span>
+                        <span class="connector-text">
+                            <span class="connector-name">Network &amp; mounts</span>
+                            <span class="connector-detail">Shares, FUSE, WinFsp, SFTP</span>
+                        </span>
                     </li>
-                    <li class="connector-item">
+                    <li class="connector-chip">
                         <span class="connector-icon" aria-hidden="true">
-                            <img data-external-icon="google-drive" alt="" class="connector-logo" width="40" height="40" decoding="async">
+                            <img data-external-icon="google-drive" alt="" class="connector-logo" width="28" height="28" decoding="async">
                         </span>
                         <span class="connector-name">Google Drive</span>
                     </li>
-                    <li class="connector-item">
+                    <li class="connector-chip">
                         <span class="connector-icon" aria-hidden="true">
-                            <img data-external-icon="dropbox" alt="" class="connector-logo" width="40" height="40" decoding="async">
+                            <img data-external-icon="dropbox" alt="" class="connector-logo" width="28" height="28" decoding="async">
                         </span>
                         <span class="connector-name">Dropbox</span>
                     </li>
-                    <li class="connector-item">
+                    <li class="connector-chip">
                         <span class="connector-icon" aria-hidden="true">
-                            <img data-external-icon="onedrive" alt="" class="connector-logo" width="40" height="40" decoding="async">
+                            <img data-external-icon="onedrive" alt="" class="connector-logo" width="28" height="28" decoding="async">
                         </span>
                         <span class="connector-name">OneDrive</span>
                     </li>
-                    <li class="connector-item connector-item--coming-soon" aria-label="SharePoint, coming soon">
+                    <li class="connector-chip connector-chip--coming-soon" aria-label="SharePoint, coming soon">
                         <span class="connector-icon" aria-hidden="true">
-                            <img data-external-icon="sharepoint" alt="" class="connector-logo" width="40" height="40" decoding="async">
+                            <img data-external-icon="sharepoint" alt="" class="connector-logo" width="28" height="28" decoding="async">
                         </span>
                         <span class="connector-name">SharePoint</span>
-                        <span class="connector-badge" aria-hidden="true">Coming soon</span>
+                        <span class="connector-soon">soon</span>
                     </li>
-                    <li class="connector-item">
+                    <li class="connector-chip">
                         <span class="connector-icon" aria-hidden="true">
-                            <img data-external-icon="box" alt="" class="connector-logo" width="40" height="40" decoding="async">
+                            <img data-external-icon="box" alt="" class="connector-logo" width="28" height="28" decoding="async">
                         </span>
                         <span class="connector-name">Box</span>
                     </li>
-                    <li class="connector-item connector-item--request">
-                        <a href="" data-link="discussions" target="_blank" rel="noopener noreferrer" class="connector-request-link">
-                            <span class="connector-icon" aria-hidden="true">
-                                <svg class="connector-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <path d="M8 12h8"/>
-                                    <path d="M12 8v8"/>
-                                </svg>
-                            </span>
-                            <span class="connector-name">Don't see yours?</span>
-                            <span class="connector-note">No worries. Submit a request and we&rsquo;ll look at adding support.</span>
-                        </a>
-                    </li>
                 </ul>
+                <p class="connectors-request">
+                    Don&rsquo;t see yours?
+                    <a href="" data-link="discussions" target="_blank" rel="noopener noreferrer">Submit a request</a>
+                    and we&rsquo;ll look at adding support.
+                </p>
             </div>
         </section>
 
-        <!-- Why Section: Why would I use it? -->
-        <section id="features" class="why-section">
-            <div class="container">
-                <h2 data-scroll-reveal>Why Sylos?</h2>
-                <div class="features-grid" data-scroll-reveal-scope>
-                    <article class="feature-card">
-                        <div class="feature-card-heading">
-                            <div class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </div>
-                            <h3>Preview before anything moves</h3>
-                        </div>
-                        <p>See what will copy, skip, or change. Search big folders, tweak the plan, then start when you feel ready.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-card-heading">
-                            <div class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                                <path d="M3 3v5h5"/>
-                            </svg>
-                        </div>
-                            <h3>Pick up where you left off</h3>
-                        </div>
-                        <p>Progress is saved on your computer. Pause, close the app, or hit a hiccup, then come back without starting over.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-card-heading">
-                            <div class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
-                            </svg>
-                        </div>
-                            <h3>Goes as fast as it safely can</h3>
-                        </div>
-                        <p>Speeds itself up automatically, without slamming into cloud limits or overloading your computer.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-card-heading">
-                            <div class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                <path d="M7 21h10"/>
-                                <path d="M12 3v18"/>
-                                <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
-                            </svg>
-                        </div>
-                            <h3>Catches awkward file names</h3>
-                        </div>
-                        <p>Spots names that would break on another drive or cloud, suggests better ones, and lets you fix them all at once.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-card-heading">
-                            <div class="feature-icon feature-icon--privacy" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7Z"/>
-                                <path d="M8 11v2a4 4 0 0 0 8 0v-2"/>
-                                <path d="M9.5 6.5 9 3h6l-.5 3.5"/>
-                                <circle cx="9" cy="8" r="0.5" fill="currentColor" stroke="none"/>
-                                <circle cx="15" cy="8" r="0.5" fill="currentColor" stroke="none"/>
-                            </svg>
-                        </div>
-                            <h3>Stays on your machines</h3>
-                        </div>
-                        <p>Your files never pass through our servers. It runs where you install it: free, open source, no subscription.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-card-heading">
-                            <div class="feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
-                                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
-                                <path d="M10 9H8"/>
-                                <path d="M16 13H8"/>
-                                <path d="M16 17H8"/>
-                            </svg>
-                        </div>
-                            <h3>Keeps a clear record</h3>
-                        </div>
-                        <p>Each move is a saved job you can look back on, not a one-and-done copy that forgets what it did.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Help / community links (aligned with Sylos-UI help widget) -->
         <section id="community" class="community-section">
             <div class="container">
-                <h2 data-scroll-reveal>Contributions &amp; Community</h2>
-                <div class="community-intro" data-scroll-reveal-scope>
+                <h2>Contributions &amp; Community</h2>
+                <div class="community-intro">
                     <p>
                         To contribute code or creative work, or to help test early releases, start at the
                         <a href="" data-link="github" target="_blank" rel="noopener noreferrer">GitHub organization</a>.
                         It serves as a hub for all things Sylos related.
                     </p>
                 </div>
-                <div class="community-grid community-grid-three" data-scroll-reveal-scope>
+                <div class="community-grid community-grid-three">
                     <a href="" data-link="wiki" target="_blank" rel="noopener noreferrer" class="community-card">
                         <div class="icon" aria-hidden="true">
                             <svg class="community-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -300,7 +262,7 @@
                         <p>Need to talk something through? Start a discussion with the community</p>
                     </a>
                 </div>
-                <a href="blog/index.html" class="community-blog-callout" data-scroll-reveal>
+                <a href="blog/index.html" class="community-blog-callout">
                     <div class="community-blog-callout__icon" aria-hidden="true">
                         <svg class="community-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -322,9 +284,9 @@
 
         <section id="faq" class="faq-section">
             <div class="container">
-                <h2 data-scroll-reveal>Frequently Asked Questions</h2>
-                <div class="faq-list" data-scroll-reveal-scope>
-                    <details class="faq-item" open>
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
                         <summary class="faq-summary">Is this just a graphical user interface for Rclone?</summary>
                         <div class="faq-item-body">
                             <p>
@@ -332,10 +294,10 @@
                             </p>
                             <p>
                                 Key differences include: Sylos gives you granular control over each operation, lets you preview, review, and save transfer plans before execution, and maintains detailed records for every action. Sylos also supports features and connection methods beyond those of Rclone and is designed for reliability, transparency, and human-friendly review.
-                            </p>                
+                            </p>
                         </div>
                     </details>
-                    <details class="faq-item" open>
+                    <details class="faq-item">
                         <summary class="faq-summary">What if I don't want to use a web based UI?</summary>
                         <div class="faq-item-body">
                             <p>
@@ -346,7 +308,7 @@
                             </p>
                         </div>
                     </details>
-                    <details class="faq-item" open>
+                    <details class="faq-item">
                         <summary class="faq-summary">What is the stance on AI contributions?</summary>
                         <div class="faq-item-body">
                             <p>
@@ -357,8 +319,6 @@
                 </div>
             </div>
         </section>
-
-
     </main>
 
     <footer>
@@ -369,152 +329,5 @@
         </div>
     </footer>
     <script src="site-nav.js"></script>
-    <script>
-        // Populate links from config
-        document.addEventListener('DOMContentLoaded', function() {
-            (function initScrollReveal() {
-                var revealNodes = document.querySelectorAll('[data-scroll-reveal], [data-scroll-reveal-scope]');
-                if (!revealNodes.length) {
-                    return;
-                }
-                var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (reduceMotion) {
-                    revealNodes.forEach(function(el) {
-                        el.classList.add('is-revealed');
-                    });
-                    return;
-                }
-                var observer = new IntersectionObserver(
-                    function(entries) {
-                        entries.forEach(function(entry) {
-                            if (!entry.isIntersecting) {
-                                return;
-                            }
-                            entry.target.classList.add('is-revealed');
-                            observer.unobserve(entry.target);
-                        });
-                    },
-                    { root: null, rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
-                );
-                revealNodes.forEach(function(el) {
-                    observer.observe(el);
-                });
-            })();
-
-            const carousel = document.querySelector('[data-demo-carousel]');
-            if (carousel) {
-                const shell = carousel.querySelector('.demo-carousel-shell');
-                const track = carousel.querySelector('[data-demo-track]');
-                const slides = carousel.querySelectorAll('[data-demo-slide]');
-                const prevBtn = carousel.querySelector('[data-demo-prev]');
-                const nextBtn = carousel.querySelector('[data-demo-next]');
-                const dotsRoot = carousel.querySelector('[data-demo-dots]');
-                const statusEl = document.getElementById('demo-carousel-status');
-                const total = slides.length;
-                const AUTOPLAY_MS = 10000;
-                const MANUAL_COOLDOWN_MS = 60000;
-                let index = 0;
-                let autoplayTimer = null;
-                let hoverPaused = false;
-                let manualCooldownEnd = 0;
-
-                function clearAutoplay() {
-                    if (autoplayTimer !== null) {
-                        clearTimeout(autoplayTimer);
-                        autoplayTimer = null;
-                    }
-                }
-
-                function scheduleAutoplay() {
-                    clearAutoplay();
-                    var step = function() {
-                        if (hoverPaused) {
-                            autoplayTimer = setTimeout(step, 250);
-                            return;
-                        }
-                        var now = Date.now();
-                        if (now < manualCooldownEnd) {
-                            autoplayTimer = setTimeout(step, Math.min(400, manualCooldownEnd - now + 25));
-                            return;
-                        }
-                        applySlide(index + 1);
-                        autoplayTimer = setTimeout(step, AUTOPLAY_MS);
-                    };
-                    var delay = AUTOPLAY_MS;
-                    if (hoverPaused) {
-                        delay = 250;
-                    } else if (Date.now() < manualCooldownEnd) {
-                        delay = Math.max(0, manualCooldownEnd - Date.now());
-                    }
-                    autoplayTimer = setTimeout(step, delay);
-                }
-
-                function applySlide(i) {
-                    index = (i % total + total) % total;
-                    track.style.transform = 'translateX(-' + index * 100 + '%)';
-                    dots().forEach(function(dot, di) {
-                        dot.classList.toggle('is-active', di === index);
-                    });
-                    updateStatus();
-                }
-
-                function goManual(i) {
-                    manualCooldownEnd = Date.now() + MANUAL_COOLDOWN_MS;
-                    applySlide(i);
-                    scheduleAutoplay();
-                }
-
-                for (let d = 0; d < total; d++) {
-                    const dot = document.createElement('button');
-                    dot.type = 'button';
-                    dot.className = 'demo-carousel-dot';
-                    dot.setAttribute('aria-label', 'Go to slide ' + (d + 1) + ' of ' + total);
-                    dot.addEventListener('click', function() {
-                        goManual(d);
-                    });
-                    dotsRoot.appendChild(dot);
-                }
-
-                const dots = function() {
-                    return dotsRoot.querySelectorAll('.demo-carousel-dot');
-                };
-
-                function updateStatus() {
-                    if (statusEl) {
-                        statusEl.textContent = 'Slide ' + (index + 1) + ' of ' + total;
-                    }
-                }
-
-                if (shell) {
-                    shell.addEventListener('mouseenter', function() {
-                        hoverPaused = true;
-                    });
-                    shell.addEventListener('mouseleave', function() {
-                        hoverPaused = false;
-                    });
-                }
-
-                prevBtn.addEventListener('click', function() {
-                    goManual(index - 1);
-                });
-                nextBtn.addEventListener('click', function() {
-                    goManual(index + 1);
-                });
-
-                carousel.addEventListener('keydown', function(e) {
-                    if (e.key === 'ArrowLeft') {
-                        e.preventDefault();
-                        goManual(index - 1);
-                    } else if (e.key === 'ArrowRight') {
-                        e.preventDefault();
-                        goManual(index + 1);
-                    }
-                });
-
-                applySlide(0);
-                scheduleAutoplay();
-            }
-        });
-    </script>
 </body>
 </html>
