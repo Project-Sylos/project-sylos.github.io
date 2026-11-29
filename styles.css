@@ -1311,62 +1311,58 @@ body.nav-drawer-open {
     z-index: 1;
 }
 
-.compare-lead {
-    max-width: 42rem;
-    margin: -0.75rem auto 2rem;
-    text-align: center;
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
 .compare-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border: 1px solid var(--border-color);
     border-radius: var(--surface-radius);
     background: var(--surface-bg);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
 }
 
 .compare-table {
     width: 100%;
-    min-width: 68rem;
+    min-width: 54rem;
     border-collapse: collapse;
-    font-size: 0.92rem;
-    line-height: 1.45;
+    font-size: 0.88rem;
+    line-height: 1.35;
 }
 
 .compare-table th,
 .compare-table td {
-    padding: 0.85rem 1rem;
+    padding: 0.65rem 0.75rem;
     text-align: left;
-    vertical-align: top;
+    vertical-align: middle;
     border-bottom: 1px solid var(--border-color);
     color: var(--text-secondary);
 }
 
 .compare-table thead th {
     font-weight: 600;
+    font-size: 0.86rem;
     color: var(--text-primary);
     background: color-mix(in srgb, var(--surface-bg) 88%, var(--accent-color) 12%);
     border-bottom: 1px solid var(--border-color);
     white-space: nowrap;
+    vertical-align: bottom;
 }
 
 .compare-th-sub {
     display: block;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 500;
     color: var(--text-secondary);
     white-space: normal;
-    margin-top: 0.2rem;
+    margin-top: 0.15rem;
+    line-height: 1.3;
 }
 
 .compare-table tbody th {
     font-weight: 600;
+    font-size: 0.88rem;
     color: var(--text-primary);
     background: var(--surface-bg);
+    vertical-align: middle;
 }
 
 .compare-feature-col,
@@ -1374,8 +1370,8 @@ body.nav-drawer-open {
     position: sticky;
     left: 0;
     z-index: 2;
-    min-width: 12.5rem;
-    max-width: 15rem;
+    min-width: 10.5rem;
+    max-width: 13rem;
     box-shadow: 4px 0 8px -6px rgba(0, 0, 0, 0.35);
 }
 
@@ -1387,8 +1383,7 @@ body.nav-drawer-open {
 .compare-sylos-col {
     background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-bg) 90%);
     color: var(--text-primary);
-    font-weight: 500;
-    min-width: 11rem;
+    min-width: 8.5rem;
 }
 
 .compare-table thead .compare-sylos-col {
@@ -1402,52 +1397,182 @@ body.nav-drawer-open {
     border-bottom: none;
 }
 
-.compare-cell--stack .compare-yes + .compare-detail,
-.compare-cell--stack .compare-primary + .compare-caveat {
-    margin-top: 0.28rem;
+.compare-cell--stack {
+    vertical-align: top;
 }
 
-.compare-yes {
+.compare-cell--stack .compare-mark + .compare-detail,
+.compare-cell--stack .compare-primary + .compare-caveat,
+.compare-cell--stack .compare-mark + .compare-tip-host,
+.compare-cell--stack .compare-primary + .compare-tip-host {
+    margin-top: 0.2rem;
+}
+
+.compare-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.compare-mark-yes::before {
+    content: "\2713";
+    color: #3ecf8e;
+}
+
+.compare-mark-no {
+    position: relative;
+}
+
+.compare-mark-no::before,
+.compare-mark-no::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.85rem;
+    height: 0.14rem;
+    border-radius: 1px;
+    background: #e35d6a;
+}
+
+.compare-mark-no::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.compare-mark-no::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.compare-mark-partial::before {
+    content: "~";
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 700;
 }
 
-.compare-no,
-.compare-muted,
-.compare-note {
+.compare-text {
+    font-size: 0.84rem;
     color: var(--text-secondary);
 }
 
-.compare-muted {
-    font-style: italic;
+.compare-tip-host {
+    display: inline-flex;
+    align-items: flex-start;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.compare-tip {
+    display: inline;
+    margin: 0;
+    padding: 0 0 0 0.12em;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent-solid);
+    font-size: 0.78em;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: super;
+    cursor: pointer;
+}
+
+.compare-primary > .compare-tip,
+.compare-detail > .compare-tip,
+.compare-caveat > .compare-tip,
+.compare-text > .compare-tip {
+    vertical-align: super;
+}
+
+.compare-tip:hover,
+.compare-tip:focus-visible,
+.compare-tip[aria-expanded="true"] {
+    color: var(--accent-solid-hover);
+    background: transparent;
+}
+
+.compare-verified {
+    margin: 0.65rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.compare-tip-bubble {
+    position: fixed;
+    z-index: 100000;
+    box-sizing: border-box;
+    min-width: 16rem;
+    max-width: min(28rem, calc(100vw - 1.5rem));
+    padding: 0.85rem 2rem 0.85rem 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--surface-radius);
+    background: var(--surface-bg);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    animation: compareTipFadeIn 0.15s ease-out;
+}
+
+@keyframes compareTipFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.compare-tip-close {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.4rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.compare-tip-close:hover,
+.compare-tip-close:focus-visible {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--text-secondary) 14%, transparent);
 }
 
 .compare-primary {
+    display: block;
     color: var(--text-primary);
     font-weight: 600;
+    font-size: 0.84rem;
+    line-height: 1.35;
 }
 
 .compare-detail,
 .compare-caveat {
     display: block;
-    font-size: 0.84rem;
-    line-height: 1.4;
+    font-size: 0.78rem;
+    line-height: 1.35;
     font-weight: 400;
     color: var(--text-secondary);
 }
 
 .compare-caveat {
     color: var(--text-primary);
-    opacity: 0.82;
-}
-
-.compare-limitations {
-    max-width: 52rem;
-    margin: 0 auto;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    text-align: left;
+    opacity: 0.8;
 }
 
 /* FAQ Section */
