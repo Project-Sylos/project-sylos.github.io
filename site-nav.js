@@ -63,6 +63,9 @@
             '#connectors" class="site-header-link">File systems</a>' +
             '      <a href="' +
             homeHref +
+            '#compare" class="site-header-link">Compare</a>' +
+            '      <a href="' +
+            homeHref +
             '#faq" class="site-header-link">FAQ</a>' +
             '      <a href="' +
             blogHref +
@@ -99,6 +102,9 @@
             '      <a href="' +
             homeHref +
             '#connectors" class="site-drawer-link">File systems</a>' +
+            '      <a href="' +
+            homeHref +
+            '#compare" class="site-drawer-link">Compare</a>' +
             '      <a href="' +
             homeHref +
             '#faq" class="site-drawer-link">FAQ</a>' +

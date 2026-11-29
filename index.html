@@ -282,6 +282,188 @@
             </div>
         </section>
 
+        <section id="compare" class="compare-section" aria-labelledby="compare-heading">
+            <div class="container">
+                <h2 id="compare-heading">How Sylos compares</h2>
+                <p class="compare-lead">
+                    Free, open source, and self-hosted, with a plan you can preview and fix before anything moves.
+                </p>
+                <div class="compare-scroll" tabindex="0" role="region" aria-label="Feature comparison table">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="compare-feature-col">Feature</th>
+                                <th scope="col" class="compare-sylos-col">Sylos</th>
+                                <th scope="col">Rclone (+ GUI)</th>
+                                <th scope="col">Cloudsfer</th>
+                                <th scope="col">ShareGate</th>
+                                <th scope="col">Movebot</th>
+                                <th scope="col">Vendor tools<br><span class="compare-th-sub">(Google / Microsoft)</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Free to use</th>
+                                <td class="compare-sylos-col"><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td>Limited free tier</td>
+                                <td>Paid</td>
+                                <td>Pay per GB / mailbox</td>
+                                <td>Free (first-party)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Open source</th>
+                                <td class="compare-sylos-col"><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Runs on your machine</th>
+                                <td class="compare-sylos-col"><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-no">No</span> <span class="compare-note">hosted</span></td>
+                                <td>Not an open self-hosted engine</td>
+                                <td><span class="compare-no">No</span> <span class="compare-note">hosted</span></td>
+                                <td>Agents / vendor-hosted mix</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Preview plan before copy</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-yes">Yes</span>
+                                    <span class="compare-detail">Before anything moves</span>
+                                </td>
+                                <td><span class="compare-no">No</span></td>
+                                <td>Scan / limited</td>
+                                <td>Pre-check / analysis</td>
+                                <td>Free discovery scan</td>
+                                <td>Scan / task prep</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Cross-FS path/name check + bulk fix</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-yes">Yes</span>
+                                    <span class="compare-detail">Built in</span>
+                                </td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td>SharePoint-oriented pre-check</td>
+                                <td>Scan-oriented</td>
+                                <td>Limited / path skips</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Live mid-run progress with real counts</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-yes">Yes</span>
+                                    <span class="compare-detail">Live counts and item status</span>
+                                </td>
+                                <td>Stats / progress bars</td>
+                                <td>Dashboard / reports</td>
+                                <td>Live migration report</td>
+                                <td>Live stats dashboard</td>
+                                <td>% complete / reports</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Stop, resume, crash-recover same job</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-yes">Yes</span>
+                                    <span class="compare-detail">Same durable job on disk</span>
+                                </td>
+                                <td>Partial; not a saved job DB</td>
+                                <td>Retry failed / continue</td>
+                                <td>Cancel only; rerun / incremental</td>
+                                <td><span class="compare-yes">Yes</span> pause / resume</td>
+                                <td>Pause / rerun tasks</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Scriptable / API / remote triggers</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-yes">Yes</span>
+                                    <span class="compare-detail">Self-hosted API</span>
+                                </td>
+                                <td><span class="compare-yes">Yes</span> CLI</td>
+                                <td>Hosted only</td>
+                                <td>Product-specific</td>
+                                <td>Hosted API</td>
+                                <td>Admin / PowerShell / product</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Terminal-only workflow</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-yes">Yes</span>
+                                    <span class="compare-detail">TUI aimed for before 1.0</span>
+                                </td>
+                                <td><span class="compare-yes">Yes</span> CLI</td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td><span class="compare-no">No</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Comfortable size per job</th>
+                                <td class="compare-sylos-col compare-cell--stack">
+                                    <span class="compare-primary">~20M items / ~10&ndash;50 TB</span>
+                                    <span class="compare-caveat">Soft guidance, not a hard ceiling</span>
+                                </td>
+                                <td class="compare-cell--stack">
+                                    <span class="compare-primary">Unlimited</span>
+                                    <span class="compare-caveat">Verbose logging can fill the disk and get unstable</span>
+                                </td>
+                                <td>Plan-limited</td>
+                                <td>Batch-oriented</td>
+                                <td>Hosted; pay by volume</td>
+                                <td class="compare-cell--stack">
+                                    <span class="compare-primary">Split into many tasks</span>
+                                    <span class="compare-caveat">Often ~100k items / ~1 TB per Microsoft task; Google Drive item caps apply</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Local concurrency / profiles</th>
+                                <td class="compare-sylos-col"><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td>Vendor-side</td>
+                                <td>Product-managed</td>
+                                <td>Vendor-side</td>
+                                <td>Agent count / vendor caps</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Multiple jobs at once</th>
+                                <td class="compare-sylos-col"><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td>Plan-limited</td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td>Many tasks; capped concurrency</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permissions migration</th>
+                                <td class="compare-sylos-col"><span class="compare-muted">Not yet</span></td>
+                                <td>Partial local metadata</td>
+                                <td>Varies by connector</td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td>Optional / partial</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Document version history</th>
+                                <td class="compare-sylos-col"><span class="compare-muted">Not yet</span></td>
+                                <td><span class="compare-no">No</span></td>
+                                <td>Limited / unclear</td>
+                                <td><span class="compare-yes">Yes</span></td>
+                                <td>Often yes (M365-class)</td>
+                                <td>Optional; often off by default</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="compare-limitations">
+                    Sylos does not migrate permissions or document version history today. ShareGate and Microsoft-centric tools are stronger there. First-party Google and Microsoft tools are free and fine for inbound-to-their-cloud jobs, but they usually want large estates split into many tasks and do not give you a self-hosted, preview-and-fix engine. Rclone remains the closest open CLI peer. Sylos is for previewing the plan, fixing awkward paths, watching real progress, and resuming the same job on machines you control, for free.
+                </p>
+            </div>
+        </section>
+
         <section id="faq" class="faq-section">
             <div class="container">
                 <h2>Frequently Asked Questions</h2>
