@@ -95,6 +95,25 @@
         return match[1] + suffix + match[2];
     }
 
+    function ensureScreenshotPicture(img) {
+        var mobileBase = img.getAttribute("data-theme-screenshot-mobile");
+        if (!mobileBase) {
+            return null;
+        }
+        var parent = img.parentNode;
+        if (parent && parent.tagName === "PICTURE") {
+            return parent.querySelector("source[data-shot-mobile-source]") || null;
+        }
+        var picture = document.createElement("picture");
+        var source = document.createElement("source");
+        source.setAttribute("data-shot-mobile-source", "true");
+        source.media = "(max-width: 700px)";
+        parent.insertBefore(picture, img);
+        picture.appendChild(source);
+        picture.appendChild(img);
+        return source;
+    }
+
     function applyThemeScreenshots(theme) {
         document.querySelectorAll("[data-theme-screenshot]").forEach(function (img) {
             var base = img.getAttribute("data-theme-screenshot");
@@ -102,6 +121,12 @@
                 return;
             }
             var nextSrc = screenshotSrcForTheme(base, theme);
+            var mobileSource = ensureScreenshotPicture(img);
+            if (mobileSource) {
+                var mobileBase = img.getAttribute("data-theme-screenshot-mobile");
+                mobileSource.srcset = screenshotSrcForTheme(mobileBase, theme);
+            }
+
             if (img.getAttribute("src") === nextSrc) {
                 return;
             }
@@ -182,6 +207,7 @@
         toggle: toggleTheme,
         logoSrc: logoSrcForTheme,
         applyLogos: applyLogos,
+        screenshotSrc: screenshotSrcForTheme,
         refreshControls: function () {
             updateToggleLabels(getTheme());
             applyLogos(getTheme());

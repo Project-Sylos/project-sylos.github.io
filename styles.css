@@ -583,12 +583,85 @@ body.nav-drawer-open {
     line-height: 0;
 }
 
-.hero-feature-shot img {
+.hero-feature-shot img,
+.feature-row-shot img {
     width: 100%;
     height: auto;
     display: block;
     border-radius: var(--surface-radius);
     border: 1px solid var(--border);
+}
+
+.shot-zoom {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+    border-radius: var(--surface-radius);
+    line-height: 0;
+}
+
+.shot-zoom:focus-visible {
+    outline: 2px solid var(--accent-solid);
+    outline-offset: 3px;
+}
+
+.shot-lightbox-open {
+    overflow: hidden;
+}
+
+.shot-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    background: color-mix(in srgb, #000 72%, transparent);
+}
+
+.shot-lightbox-figure {
+    margin: 0;
+    max-width: min(96vw, 72rem);
+    max-height: calc(100vh - 2.5rem);
+    line-height: 0;
+}
+
+.shot-lightbox-figure img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 2.5rem);
+    border-radius: var(--surface-radius);
+    border: 1px solid var(--border-color);
+    background: var(--surface-bg);
+}
+
+.shot-lightbox-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 0.4rem;
+    background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.shot-lightbox-close:hover,
+.shot-lightbox-close:focus-visible {
+    background: var(--surface-bg);
 }
 
 /* Feature chapters */
@@ -656,13 +729,6 @@ body.nav-drawer-open {
     line-height: 0;
 }
 
-.feature-row-shot img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: var(--surface-radius);
-    border: 1px solid var(--border);
-}
 
 /* Notable features grid */
 .feature-more-section {
@@ -743,8 +809,28 @@ body.nav-drawer-open {
 
 @media (max-width: 560px) {
     .feature-more-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem 0.85rem;
+    }
+
+    .feature-more-art {
+        height: 4.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-more-item h3 {
+        font-size: 0.98rem;
+    }
+
+    .feature-more-item p {
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 360px) {
+    .feature-more-grid {
         grid-template-columns: 1fr;
-        gap: 1.15rem;
     }
 }
 
@@ -1320,6 +1406,123 @@ body.nav-drawer-open {
     margin-bottom: 1.35rem;
 }
 
+.compare-mobile {
+    display: none;
+    margin-bottom: 1.35rem;
+}
+
+.compare-mobile-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.compare-mobile-select {
+    appearance: none;
+    min-width: 10rem;
+    padding: 0.45rem 2rem 0.45rem 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.45rem;
+    background: var(--surface-bg)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23888' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+        no-repeat right 0.65rem center;
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.compare-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.compare-mobile-row {
+    border: 1px solid var(--border-color);
+    border-radius: var(--surface-radius);
+    background: var(--surface-bg);
+    overflow: hidden;
+}
+
+.compare-mobile-feature {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    background: color-mix(in srgb, var(--surface-bg) 88%, var(--accent-color) 10%);
+}
+
+.compare-mobile-vals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-width: 0;
+}
+
+.compare-mobile-val {
+    min-width: 0;
+    padding: 0.5rem 0.6rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.3;
+}
+
+.compare-mobile-val--sylos {
+    background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-bg) 90%);
+    color: var(--text-primary);
+    border-right: 1px solid var(--border-color);
+}
+
+.compare-mobile-val-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.compare-mobile-val-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.compare-mobile-val-body .compare-primary,
+.compare-mobile-val-body .compare-text,
+.compare-mobile-val-body .compare-detail,
+.compare-mobile-val-body .compare-caveat {
+    display: inline;
+    font-size: inherit;
+}
+
+.compare-mobile-val-body .compare-cell--stack,
+.compare-mobile-val-body .compare-detail,
+.compare-mobile-val-body .compare-caveat {
+    display: block;
+    margin-top: 0.15rem;
+}
+
+@media (max-width: 800px) {
+    .compare-scroll {
+        display: none;
+    }
+
+    .compare-mobile {
+        display: block;
+    }
+}
+
 .compare-table {
     width: 100%;
     min-width: 54rem;
@@ -1460,40 +1663,78 @@ body.nav-drawer-open {
     color: var(--text-secondary);
 }
 
-.compare-tip-host {
+/* Keep label text + (?) on one baseline; icon sits beside, not as a footnote.
+   width: fit-content so table cells (esp. sticky row headers) do not stretch the
+   host full-column and shove the tip to the far right. */
+.compare-tip-host,
+.compare-text:has(> .compare-tip),
+.compare-primary:has(> .compare-tip),
+.compare-detail:has(> .compare-tip),
+.compare-caveat:has(> .compare-tip) {
     display: inline-flex;
-    align-items: flex-start;
-    white-space: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
     max-width: 100%;
+    vertical-align: middle;
+}
+
+/* Row headers are narrow + sticky: inline flow so the tip sits after the last
+   word instead of stretching to the column edge. */
+.compare-table tbody th .compare-tip-host {
+    display: inline;
+    width: auto;
+    max-width: none;
+}
+
+.compare-table tbody th .compare-tip {
+    display: inline-flex;
+    vertical-align: -0.2em;
+    margin-left: 0.25rem;
 }
 
 .compare-tip {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
     margin: 0;
-    padding: 0 0 0 0.12em;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--accent-solid);
-    font-size: 0.78em;
-    font-weight: 700;
-    line-height: 1;
-    vertical-align: super;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--text-secondary) 22%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--text-secondary) 10%, transparent);
+    color: var(--text-muted);
+    line-height: 0;
     cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.compare-primary > .compare-tip,
-.compare-detail > .compare-tip,
-.compare-caveat > .compare-tip,
-.compare-text > .compare-tip {
-    vertical-align: super;
+.compare-tip-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
 }
 
 .compare-tip:hover,
-.compare-tip:focus-visible,
+.compare-tip:focus-visible {
+    color: var(--text-secondary);
+    border-color: color-mix(in srgb, var(--text-secondary) 32%, transparent);
+    background: color-mix(in srgb, var(--text-secondary) 20%, transparent);
+    transform: scale(1.1);
+}
+
 .compare-tip[aria-expanded="true"] {
-    color: var(--accent-solid-hover);
-    background: transparent;
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, var(--accent-solid) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-solid) 16%, transparent);
+    transform: scale(1.05);
+}
+
+.compare-tip:active {
+    transform: scale(0.95);
 }
 
 .compare-verified {
@@ -1655,13 +1896,30 @@ body.nav-drawer-open {
     transform: rotate(45deg);
 }
 
-.faq-item[open] > .faq-summary {
-    margin-bottom: 1rem;
+.faq-item-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.faq-item[open] > .faq-item-panel {
+    grid-template-rows: 1fr;
+}
+
+.faq-item-panel > .faq-item-body {
+    overflow: hidden;
+    min-height: 0;
 }
 
 .faq-item-body {
     position: relative;
     z-index: 1;
+    padding-top: 0;
+    transition: padding-top 0.25s ease;
+}
+
+.faq-item[open] > .faq-item-panel > .faq-item-body {
+    padding-top: 1rem;
 }
 
 .faq-item p {
