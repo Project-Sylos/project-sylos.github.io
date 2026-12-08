@@ -149,23 +149,12 @@
     }
 
     function updateToggleLabels(theme) {
-        var nextLabel = theme === "quartz" ? "Dark" : "Light";
         var nextFull = theme === "quartz" ? "Switch to dark theme" : "Switch to light theme";
 
         document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
             btn.setAttribute("aria-label", nextFull);
             btn.setAttribute("title", nextFull);
             btn.setAttribute("aria-pressed", theme === "quartz" ? "true" : "false");
-
-            var label = btn.querySelector("[data-theme-toggle-label]");
-            if (label) {
-                label.textContent = nextLabel;
-            }
-
-            var icon = btn.querySelector("[data-theme-toggle-icon]");
-            if (icon) {
-                icon.textContent = theme === "quartz" ? "☾" : "☀";
-            }
         });
     }
 

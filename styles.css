@@ -362,18 +362,15 @@ body.nav-drawer-open {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    min-width: 2.5rem;
+    width: 2.5rem;
     height: 2.5rem;
-    padding: 0 0.7rem;
+    padding: 0;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--surface-bg);
     color: var(--text-primary);
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 600;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .theme-toggle:hover {
@@ -388,19 +385,23 @@ body.nav-drawer-open {
 }
 
 .theme-toggle-icon {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.15rem;
+    height: 1.15rem;
     flex-shrink: 0;
 }
 
-.theme-toggle-label {
+/* Show the icon for the theme you would switch to */
+:root[data-theme="obsidian"] .theme-toggle-moon,
+:root[data-theme="quartz"] .theme-toggle-sun {
     display: none;
 }
 
-@media (min-width: 480px) {
-    .theme-toggle-label {
-        display: inline;
-    }
+.site-header-download {
+    min-height: 2.5rem;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.9375rem;
+    border-radius: 999px;
+    white-space: nowrap;
 }
 
 @media (min-width: 760px) {
@@ -556,9 +557,68 @@ body.nav-drawer-open {
     font-weight: 400;
     color: var(--text-secondary);
     max-width: 46rem;
-    margin: 0 auto 2.75rem;
+    margin: 0 auto 1.5rem;
     line-height: 1.55;
     padding: 0 0.5rem;
+}
+
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 auto 2.75rem;
+    padding: 0 0.5rem;
+}
+
+.hero-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+    color: var(--ui-button-primary-fg);
+    background: var(--ui-button-primary-bg);
+}
+
+.btn-primary:hover {
+    background: var(--ui-button-primary-bg-hover);
+    color: var(--ui-button-primary-fg);
+}
+
+.btn-secondary {
+    color: var(--ui-button-secondary-fg);
+    background: var(--ui-button-secondary-bg);
+    border-color: var(--ui-button-secondary-border);
+}
+
+.btn-secondary:hover {
+    background: var(--ui-button-secondary-bg-hover);
+    color: var(--text-hover);
+}
+
+.hero-cta-note {
+    max-width: 32rem;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-tertiary);
 }
 
 .hero-feature h2 {

@@ -22,10 +22,12 @@
         var privacyHref = prefix + "privacy.html";
         var logoSrc = currentLogoSrc(prefix);
         var theme = window.SylosTheme ? window.SylosTheme.get() : "obsidian";
-        var nextLabel = theme === "quartz" ? "Dark" : "Light";
         var nextFull = theme === "quartz" ? "Switch to dark theme" : "Switch to light theme";
-        var nextIcon = theme === "quartz" ? "☾" : "☀";
         var pressed = theme === "quartz" ? "true" : "false";
+        var releasesLatest =
+            typeof CONFIG !== "undefined" && CONFIG.links && CONFIG.links.releasesLatest
+                ? CONFIG.links.releasesLatest
+                : "https://github.com/Project-Sylos/Sylos/releases/latest";
 
         var themeBtn =
             '<button type="button" class="theme-toggle" data-theme-toggle aria-label="' +
@@ -35,13 +37,19 @@
             '" aria-pressed="' +
             pressed +
             '">' +
-            '  <span class="theme-toggle-icon" data-theme-toggle-icon aria-hidden="true">' +
-            nextIcon +
-            "</span>" +
-            '  <span class="theme-toggle-label" data-theme-toggle-label>' +
-            nextLabel +
-            "</span>" +
+            '  <svg class="theme-toggle-icon theme-toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '    <circle cx="12" cy="12" r="4"/>' +
+            '    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>' +
+            "  </svg>" +
+            '  <svg class="theme-toggle-icon theme-toggle-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '    <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z"/>' +
+            "  </svg>" +
             "</button>";
+
+        var downloadBtn =
+            '<a href="' +
+            releasesLatest +
+            '" class="btn btn-primary site-header-download" data-download-cta target="_blank" rel="noopener noreferrer">Download</a>';
 
         var root = document.createElement("div");
         root.innerHTML =
@@ -74,6 +82,7 @@
             "    </nav>" +
             '    <div class="site-header-actions">' +
             themeBtn +
+            downloadBtn +
             '      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-drawer" aria-label="Open navigation">' +
             '        <span class="nav-toggle-bar" aria-hidden="true"></span>' +
             '        <span class="nav-toggle-bar" aria-hidden="true"></span>' +
@@ -114,6 +123,9 @@
             '      <a href="' +
             blogHref +
             '" class="site-drawer-link">Blog</a>' +
+            '      <a href="' +
+            homeHref +
+            '#download" class="site-drawer-link">Download</a>' +
             '      <a href="" data-link="github" target="_blank" rel="noopener noreferrer" class="site-drawer-link">Source</a>' +
             '      <a href="' +
             privacyHref +

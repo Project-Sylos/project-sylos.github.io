@@ -3,6 +3,9 @@ const CONFIG = {
     links: {
         // organization page: entry point for repos, releases context, and contributing
         github: "https://github.com/Project-Sylos",
+        // Hub repo releases (latest page is the safe static fallback)
+        releases: "https://github.com/Project-Sylos/Sylos/releases",
+        releasesLatest: "https://github.com/Project-Sylos/Sylos/releases/latest",
         // Help widget links (from Sylos-UI HelpModalContext)
         wiki: "https://github.com/Project-Sylos/Sylos/wiki",
         issues: "https://github.com/Project-Sylos/Sylos/issues",
@@ -10,6 +13,10 @@ const CONFIG = {
         blog: "blog/index.html",
         privacy: "privacy.html",
     },
+    // Public GitHub API (CORS-ok from the browser for public repos).
+    // /releases/latest ignores prereleases, so alpha builds use the list endpoint.
+    releaseApiLatest: "https://api.github.com/repos/Project-Sylos/Sylos/releases/latest",
+    releaseApiList: "https://api.github.com/repos/Project-Sylos/Sylos/releases?per_page=10",
     /*
      * Connector brand logos — single source of truth in Sylos-UI.
      * Served via jsDelivr (CDN-cached) so this site does not copy the files.
